@@ -66,6 +66,8 @@
   let folderEditorState = null;
   let currentFolderId = null;
   let selectionMode = false;
+  let sortMode = false;
+  let draggedId = null;
   const selectedIds = new Set();
 
   /* ------------------------------------------------------------
@@ -184,6 +186,14 @@
       top: 0,
       behavior: prefersReducedMotion() ? "auto" : "smooth",
     });
+  }
+
+  function canDragSort() {
+    if (!sortMode || !window.matchMedia) return sortMode;
+    return !(
+      window.matchMedia("(max-width: 760px)").matches ||
+      window.matchMedia("(pointer: coarse)").matches
+    );
   }
 
   /* ------------------------------------------------------------
@@ -521,6 +531,7 @@
 
   function lock() {
     closeDrawer();
+    setSortMode(false, { render: false, silent: true });
     setSelectionMode(false);
     closeDialog(dom.backupDialog);
     closeDialog(dom.confirmDialog);
@@ -715,7 +726,7 @@
     }
 
     entries.forEach(function (entry, index) {
-      const card = buildEntry(entry, index);
+      const card = buildEntry(entry, index, entries.length);
       if (opts.newId && entry.id === opts.newId) card.classList.add("is-new");
       dom.entryList.appendChild(card);
     });
@@ -723,10 +734,17 @@
     updateMeta();
   }
 
-  function buildEntry(entry, index) {
+  function buildEntry(entry, index, total) {
     const card = createEl("article", "entry");
     card.dataset.id = entry.id;
+    card.tabIndex = -1;
+    card.draggable = canDragSort();
+    if (sortMode) card.classList.add("is-sortable");
     if (selectedIds.has(entry.id)) card.classList.add("is-selected");
+
+    const dragHandle = createEl("span", "entry-drag");
+    dragHandle.setAttribute("aria-hidden", "true");
+    dragHandle.append(createIcon("i-grip"));
 
     const select = createEl("label", "entry-select");
     const checkbox = document.createElement("input");
@@ -741,7 +759,7 @@
     imageLink.dataset.link = "";
     imageLink.target = "_blank";
     imageLink.rel = "noopener noreferrer";
-    imageLink.tabIndex = 0;
+    imageLink.tabIndex = sortMode ? -1 : 0;
 
     const image = document.createElement("img");
     image.src = cleanImage(entry.image, DEFAULT_ENTRIES[0].image);
@@ -761,6 +779,7 @@
     upload.dataset.upload = "";
     upload.setAttribute("aria-label", "更换入口图片");
     upload.title = "更换图片";
+    upload.disabled = sortMode;
     upload.append(createIcon("i-image"));
 
     imageLink.appendChild(image);
@@ -776,12 +795,13 @@
       chip.type = "button";
       chip.dataset.folderChip = folder.id;
       chip.title = "查看文件夹：" + folder.name;
+      chip.disabled = sortMode;
       chip.append(createIcon("i-folder"), createEl("span", "", folder.name));
       kicker.append(chip);
     }
 
     const title = createEl("h3", "entry-title");
-    title.contentEditable = "true";
+    title.contentEditable = sortMode ? "false" : "true";
     title.spellcheck = false;
     title.setAttribute("role", "textbox");
     title.setAttribute("aria-label", "入口标题");
@@ -790,7 +810,7 @@
     title.textContent = entry.title;
 
     const note = createEl("p", "entry-note");
-    note.contentEditable = "true";
+    note.contentEditable = sortMode ? "false" : "true";
     note.spellcheck = false;
     note.setAttribute("role", "textbox");
     note.setAttribute("aria-label", "入口说明");
@@ -808,13 +828,14 @@
     urlInput.placeholder = "https://example.com";
     urlInput.value = entry.url;
     urlInput.dataset.url = "";
+    urlInput.disabled = sortMode;
     urlInput.setAttribute("aria-label", "入口网址");
 
     const open = createEl("a", "entry-open");
     open.dataset.link = "";
     open.target = "_blank";
     open.rel = "noopener noreferrer";
-    open.tabIndex = 0;
+    open.tabIndex = sortMode ? -1 : 0;
     open.append(document.createTextNode("打开"), createIcon("i-external"));
 
     bottom.append(urlInput, open);
@@ -827,7 +848,29 @@
     remove.title = "删除这一排";
     remove.append(createIcon("i-trash"));
 
-    card.append(select, thumb, body, remove);
+    const sortControls = createEl("div", "entry-sort-controls");
+    const moveUp = createEl("button", "entry-sort-btn");
+    moveUp.type = "button";
+    moveUp.dataset.move = "-1";
+    moveUp.disabled = index === 0;
+    moveUp.setAttribute("aria-label", "向前移动");
+    moveUp.title = "向前移动";
+    moveUp.append(createIcon("i-chevron-up"));
+
+    const moveDown = createEl("button", "entry-sort-btn");
+    moveDown.type = "button";
+    moveDown.dataset.move = "1";
+    moveDown.disabled = index === total - 1;
+    moveDown.setAttribute("aria-label", "向后移动");
+    moveDown.title = "向后移动";
+    moveDown.append(createIcon("i-chevron-down"));
+
+    sortControls.append(moveUp, moveDown);
+
+    const actions = createEl("div", "entry-actions");
+    actions.append(remove, sortControls);
+
+    card.append(dragHandle, select, thumb, body, actions);
     updateEntryLinks(card, entry);
     return card;
   }
@@ -838,11 +881,11 @@
       if (href) {
         link.setAttribute("href", href);
         link.removeAttribute("aria-disabled");
-        link.tabIndex = 0;
+        link.tabIndex = sortMode ? -1 : 0;
       } else {
         link.removeAttribute("href");
         link.setAttribute("aria-disabled", "true");
-        link.tabIndex = 0;
+        link.tabIndex = sortMode ? -1 : 0;
       }
     });
     const image = card.querySelector("img");
@@ -924,8 +967,131 @@
     dom.selectAllBtn.textContent = allSelected ? "取消全选" : "全选";
   }
 
+  function clearDropIndicators() {
+    if (!dom.entryList) return;
+    dom.entryList
+      .querySelectorAll(".is-drop-before, .is-drop-after")
+      .forEach(function (card) {
+        card.classList.remove("is-drop-before", "is-drop-after");
+      });
+  }
+
+  function clearDragState() {
+    clearDropIndicators();
+    if (dom.entryList) {
+      dom.entryList.querySelectorAll(".is-dragging").forEach(function (card) {
+        card.classList.remove("is-dragging");
+      });
+    }
+    draggedId = null;
+  }
+
+  function applyVisibleOrder(newVisible) {
+    const oldVisible = visibleEntries();
+    const visibleIds = new Set(
+      oldVisible.map(function (entry) {
+        return entry.id;
+      })
+    );
+
+    let cursor = 0;
+    state.entries = state.entries.map(function (entry) {
+      if (!visibleIds.has(entry.id)) return entry;
+      const replacement = newVisible[cursor];
+      cursor += 1;
+      return replacement || entry;
+    });
+
+    saveNow();
+    renderEntries();
+  }
+
+  function moveEntryBy(id, delta) {
+    const visible = visibleEntries();
+    const from = visible.findIndex(function (entry) {
+      return entry.id === id;
+    });
+    if (from < 0) return;
+    const target = from + delta;
+    if (target < 0 || target >= visible.length) return;
+
+    const moved = visible.splice(from, 1)[0];
+    visible.splice(target, 0, moved);
+    applyVisibleOrder(visible);
+    showToast("已调整顺序。");
+
+    const card = cardById(id);
+    if (!card) return;
+    const button = card.querySelector('[data-move="' + delta + '"]');
+    if (button && !button.disabled) {
+      button.focus({ preventScroll: true });
+    } else {
+      card.focus({ preventScroll: true });
+    }
+  }
+
+  function moveEntry(id, targetId, position, announce) {
+    const visible = visibleEntries();
+    const from = visible.findIndex(function (entry) {
+      return entry.id === id;
+    });
+    if (from < 0) return;
+    if (targetId === id) return;
+
+    const moved = visible[from];
+    const without = visible.filter(function (entry) {
+      return entry.id !== id;
+    });
+
+    let index = targetId
+      ? without.findIndex(function (entry) {
+          return entry.id === targetId;
+        })
+      : without.length;
+    if (index < 0) index = without.length;
+    if (position === "after") index += 1;
+    without.splice(index, 0, moved);
+    applyVisibleOrder(without);
+    if (announce) showToast("顺序已更新。");
+  }
+
+  function setSortMode(enabled, options) {
+    const opts = options || {};
+    const next = !!enabled;
+    if (next && selectionMode) {
+      setSelectionMode(false, { render: false });
+    }
+    sortMode = next;
+    document.body.classList.toggle("is-sorting", sortMode);
+    if (dom.sortToggle) {
+      dom.sortToggle.textContent = sortMode ? "完成" : "排序";
+      dom.sortToggle.setAttribute("aria-pressed", sortMode ? "true" : "false");
+    }
+    if (dom.sectionNote) {
+      dom.sectionNote.innerHTML = sortMode
+        ? "拖动卡片，或用右侧 ↑ ↓ 调整顺序。<br>完成后点「完成」保存。"
+        : "点击图片或「打开」即可跳转。<br>所有更改自动保存在本机。";
+    }
+    if (sortMode) {
+      closeDrawer();
+    } else {
+      clearDragState();
+    }
+    if (opts.render !== false) renderEntries();
+    if (!opts.silent) {
+      showToast(
+        sortMode
+          ? "拖动卡片，或用右侧 ↑ ↓ 调整顺序。"
+          : "排序已保存。"
+      );
+    }
+  }
+
   function setSelectionMode(enabled, options) {
     const opts = options || {};
+    if (enabled && sortMode) {
+      setSortMode(false, { render: false, silent: true });
+    }
     const was = selectionMode;
     selectionMode = !!enabled;
     if (!selectionMode || !was) selectedIds.clear();
@@ -984,6 +1150,7 @@
     let next = value;
     if (next === "all") next = null;
     if (next !== null && next !== "unfiled" && !folderById(next)) next = null;
+    if (sortMode) setSortMode(false, { render: false, silent: true });
     currentFolderId = next;
     setSelectionMode(false, { render: false });
     closeDrawer();
@@ -1000,6 +1167,7 @@
   }
 
   function openDrawer() {
+    if (sortMode) setSortMode(false, { silent: true });
     if (selectionMode) setSelectionMode(false);
     renderFolders();
     dom.folderDrawer.classList.add("is-open");
@@ -1401,6 +1569,10 @@
      ------------------------------------------------------------ */
 
   function addEntry() {
+    if (sortMode) {
+      showToast("请先完成排序，再添加入口。");
+      return;
+    }
     if (state.entries.length >= MAX_ENTRIES) {
       showToast("最多支持 " + MAX_ENTRIES + " 个入口。", "error");
       return;
@@ -1508,6 +1680,7 @@
           onConfirm: function () {
             state = next;
             currentFolderId = null;
+            setSortMode(false, { render: false, silent: true });
             setSelectionMode(false, { render: false });
             persistState();
             renderAll();
@@ -1534,6 +1707,7 @@
       onConfirm: function () {
         state = createDefaultState();
         currentFolderId = null;
+        setSortMode(false, { render: false, silent: true });
         setSelectionMode(false, { render: false });
         persistState();
         renderAll();
@@ -1565,7 +1739,9 @@
     dom.indexSection = $("#index");
     dom.entryList = $("#entryList");
     dom.addEntry = $("#addEntry");
+    dom.sortToggle = $("#sortToggle");
     dom.selectToggle = $("#selectToggle");
+    dom.sectionNote = $(".section-note");
     dom.filterBar = $("#filterBar");
     dom.filterName = $("#filterName");
     dom.filterCount = $("#filterCount");
@@ -1650,6 +1826,9 @@
     dom.importPicker.addEventListener("change", handleImportFile);
 
     dom.addEntry.addEventListener("click", addEntry);
+    dom.sortToggle.addEventListener("click", function () {
+      setSortMode(!sortMode);
+    });
     dom.selectToggle.addEventListener("click", function () {
       setSelectionMode(!selectionMode);
     });
@@ -1786,6 +1965,15 @@
       const card = event.target.closest(".entry");
       if (!card) return;
 
+      const move = event.target.closest("[data-move]");
+      if (move) {
+        event.preventDefault();
+        moveEntryBy(card.dataset.id, Number(move.dataset.move));
+        return;
+      }
+
+      if (sortMode) return;
+
       const upload = event.target.closest("[data-upload]");
       if (upload) {
         pickImage(card.dataset.id);
@@ -1811,6 +1999,60 @@
       }
 
       handleLinkClick(event);
+    });
+
+    dom.entryList.addEventListener("dragstart", function (event) {
+      if (!sortMode) return;
+      const card = event.target.closest(".entry");
+      if (!card) return;
+      draggedId = card.dataset.id;
+      card.classList.add("is-dragging");
+      if (event.dataTransfer) {
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", draggedId);
+      }
+    });
+
+    dom.entryList.addEventListener("dragover", function (event) {
+      if (!sortMode || !draggedId) return;
+      event.preventDefault();
+      if (event.dataTransfer) event.dataTransfer.dropEffect = "move";
+
+      clearDropIndicators();
+      const target = event.target.closest(".entry");
+      if (!target || target.dataset.id === draggedId) return;
+
+      const rect = target.getBoundingClientRect();
+      const twoColumns =
+        window.matchMedia && window.matchMedia("(min-width: 761px)").matches;
+      const before = twoColumns
+        ? event.clientX < rect.left + rect.width / 2
+        : event.clientY < rect.top + rect.height / 2;
+      target.classList.add(before ? "is-drop-before" : "is-drop-after");
+    });
+
+    dom.entryList.addEventListener("dragleave", function (event) {
+      if (!event.relatedTarget || !dom.entryList.contains(event.relatedTarget)) {
+        clearDropIndicators();
+      }
+    });
+
+    dom.entryList.addEventListener("drop", function (event) {
+      if (!sortMode || !draggedId) return;
+      event.preventDefault();
+      const target = event.target.closest(".entry");
+      const position = target && target.classList.contains("is-drop-before")
+        ? "before"
+        : "after";
+      const targetId = target ? target.dataset.id : null;
+      const movingId = draggedId;
+      clearDragState();
+      if (targetId === movingId) return;
+      moveEntry(movingId, targetId, position, true);
+    });
+
+    dom.entryList.addEventListener("dragend", function () {
+      clearDragState();
     });
 
     dom.imagePicker.addEventListener("change", function (event) {
@@ -1869,6 +2111,7 @@
         ) {
           currentFolderId = null;
         }
+        setSortMode(false, { render: false, silent: true });
         setSelectionMode(false, { render: false });
         if (initialized) renderAll();
         showToast("已同步其他标签页的修改。");
