@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" role="img" aria-labelledby="title desc">
+  <title id="title">Blue abstract orbital artwork</title>
+  <desc id="desc">A deep navy field with a luminous cobalt sphere, contour lines and a translucent glass panel.</desc>
+  <defs>
+    <radialGradient id="bg" cx="64%" cy="42%" r="82%">
+      <stop offset="0%" stop-color="#0D2C63"/>
+      <stop offset="52%" stop-color="#071936"/>
+      <stop offset="100%" stop-color="#040D1D"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="36%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#F2F6FF"/>
+      <stop offset="14%" stop-color="#B7CEFF"/>
+      <stop offset="38%" stop-color="#5A8BFF"/>
+      <stop offset="66%" stop-color="#1248E8"/>
+      <stop offset="88%" stop-color="#082789"/>
+      <stop offset="100%" stop-color="#04123A"/>
+    </radialGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2F6BFF" stop-opacity=".55"/>
+      <stop offset="55%" stop-color="#1B4FE0" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#1B4FE0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".19"/>
+      <stop offset="46%" stop-color="#BBD1FF" stop-opacity=".07"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".02"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".58"/>
+      <stop offset="48%" stop-color="#FFFFFF" stop-opacity=".06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".26"/>
+    </linearGradient>
+    <linearGradient id="sweep" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#AFC8FF" stop-opacity=".32"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .09"/></feComponentTransfer>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="1200" fill="url(#bg)"/>
+  <g opacity=".16" stroke="#9DB9FF" stroke-width="1">
+    <path d="M0 200H1600M0 400H1600M0 600H1600M0 800H1600M0 1000H1600"/>
+    <path d="M200 0V1200M400 0V1200M600 0V1200M800 0V1200M1000 0V1200M1200 0V1200M1400 0V1200"/>
+  </g>
+
+  <circle cx="1060" cy="520" r="520" fill="url(#glow)" filter="url(#soft)"/>
+  <circle cx="1060" cy="520" r="332" fill="url(#orb)"/>
+  <circle cx="952" cy="408" r="86" fill="#FFFFFF" opacity=".09"/>
+  <circle cx="1060" cy="520" r="332" fill="none" stroke="#FFFFFF" stroke-opacity=".24"/>
+
+  <g fill="none" stroke="#AFC8FF" stroke-width="1.2" opacity=".38">
+    <ellipse cx="1060" cy="520" rx="430" ry="210" transform="rotate(-18 1060 520)"/>
+    <ellipse cx="1060" cy="520" rx="500" ry="248" transform="rotate(-18 1060 520)" opacity=".7"/>
+    <ellipse cx="1060" cy="520" rx="578" ry="288" transform="rotate(-18 1060 520)" opacity=".42"/>
+    <ellipse cx="1060" cy="520" rx="660" ry="330" transform="rotate(-18 1060 520)" opacity=".22"/>
+  </g>
+
+  <g transform="rotate(-12 1010 560)">
+    <rect x="730" y="400" width="560" height="320" rx="36" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.4"/>
+    <rect x="750" y="420" width="520" height="280" rx="24" fill="none" stroke="#FFFFFF" stroke-opacity=".09"/>
+    <path d="M780 646H1160" stroke="#FFFFFF" stroke-opacity=".18"/>
+    <text x="782" y="474" fill="#FFFFFF" fill-opacity=".66" font-family="Manrope, Arial, sans-serif" font-size="12" letter-spacing="4.4">PRIVATE INDEX</text>
+    <text x="780" y="602" fill="#FFFFFF" font-family="Manrope, Arial, sans-serif" font-size="92" font-weight="600" letter-spacing="-6">KSKBL</text>
+    <text x="784" y="640" fill="#BFD3FF" fill-opacity=".8" font-family="Manrope, Arial, sans-serif" font-size="13" letter-spacing="2.4">SHANGHAI / 31.2304° N</text>
+    <circle cx="1206" cy="462" r="5" fill="#7FA4FF"/>
+  </g>
+
+  <path d="M0 980C260 860 430 1040 690 900S1160 700 1600 820" fill="none" stroke="url(#sweep)" stroke-width="1.5"/>
+  <path d="M0 1040C300 900 500 1100 780 940S1240 760 1600 880" fill="none" stroke="#8CAEFF" stroke-opacity=".12" stroke-width="1"/>
+
+  <text x="86" y="1040" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="1.4" font-family="Manrope, Arial, sans-serif" font-size="560" font-weight="700" letter-spacing="-34">K</text>
+  <rect width="1600" height="1200" filter="url(#grain)" opacity=".55" style="mix-blend-mode:overlay"/>
+</svg>

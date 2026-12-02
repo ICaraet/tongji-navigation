@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Blue wave abstract cover</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8FAFF"/>
+      <stop offset="55%" stop-color="#DCE8FF"/>
+      <stop offset="100%" stop-color="#B8CEFF"/>
+    </linearGradient>
+    <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0B45FF" stop-opacity=".1"/>
+      <stop offset="50%" stop-color="#0B45FF" stop-opacity=".85"/>
+      <stop offset="100%" stop-color="#0B45FF" stop-opacity=".12"/>
+    </linearGradient>
+    <linearGradient id="block" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B45FF"/>
+      <stop offset="100%" stop-color="#0636C9"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .055"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g fill="none" stroke="url(#wave)" stroke-width="1.4">
+    <path d="M-40 500C120 430 220 520 360 450S590 350 840 420"/>
+    <path d="M-40 470C130 400 230 490 370 420S600 320 840 390" opacity=".82"/>
+    <path d="M-40 440C140 370 240 460 380 390S610 290 840 360" opacity=".66"/>
+    <path d="M-40 410C150 340 250 430 390 360S620 260 840 330" opacity=".5"/>
+    <path d="M-40 380C160 310 260 400 400 330S630 230 840 300" opacity=".36"/>
+    <path d="M-40 350C170 280 270 370 410 300S640 200 840 270" opacity=".24"/>
+    <path d="M-40 320C180 250 280 340 420 270S650 170 840 240" opacity=".15"/>
+  </g>
+  <rect x="470" y="92" width="220" height="220" rx="110" fill="url(#block)"/>
+  <circle cx="580" cy="202" r="72" fill="none" stroke="#FFFFFF" stroke-opacity=".3"/>
+  <circle cx="580" cy="202" r="42" fill="none" stroke="#FFFFFF" stroke-opacity=".5"/>
+  <circle cx="580" cy="202" r="8" fill="#FFFFFF"/>
+  <text x="48" y="64" fill="#0A2A6A" fill-opacity=".58" font-family="Manrope, Arial, sans-serif" font-size="11" letter-spacing="3.6">ENTRY / 02</text>
+  <text x="48" y="544" fill="#07101F" font-family="Manrope, Arial, sans-serif" font-size="58" font-weight="600" letter-spacing="-3">02</text>
+  <text x="750" y="544" fill="#0A2A6A" fill-opacity=".55" text-anchor="end" font-family="Manrope, Arial, sans-serif" font-size="10" letter-spacing="2.6">SIGNAL</text>
+  <rect width="800" height="600" filter="url(#grain)" opacity=".55" style="mix-blend-mode:multiply"/>
+</svg>

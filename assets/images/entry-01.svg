@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Orbital blue abstract cover</title>
+  <defs>
+    <radialGradient id="bg" cx="70%" cy="30%" r="90%">
+      <stop offset="0%" stop-color="#123A8C"/>
+      <stop offset="55%" stop-color="#071B42"/>
+      <stop offset="100%" stop-color="#030B1B"/>
+    </radialGradient>
+    <radialGradient id="orb" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#F6F9FF"/>
+      <stop offset="18%" stop-color="#C0D4FF"/>
+      <stop offset="46%" stop-color="#5F8EFF"/>
+      <stop offset="74%" stop-color="#1449E8"/>
+      <stop offset="100%" stop-color="#061744"/>
+    </radialGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .08"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g opacity=".15" stroke="#9FB9FF" stroke-width="1">
+    <path d="M0 150H800M0 300H800M0 450H800M200 0V600M400 0V600M600 0V600"/>
+  </g>
+  <circle cx="510" cy="285" r="176" fill="url(#orb)"/>
+  <circle cx="510" cy="285" r="176" fill="none" stroke="#FFFFFF" stroke-opacity=".2"/>
+  <g fill="none" stroke="#B4CBFF" stroke-width="1.2" opacity=".38">
+    <ellipse cx="510" cy="285" rx="250" ry="112" transform="rotate(-18 510 285)"/>
+    <ellipse cx="510" cy="285" rx="310" ry="140" transform="rotate(-18 510 285)" opacity=".55"/>
+  </g>
+  <text x="48" y="64" fill="#DCE8FF" fill-opacity=".65" font-family="Manrope, Arial, sans-serif" font-size="11" letter-spacing="3.6">ENTRY / 01</text>
+  <text x="48" y="544" fill="#FFFFFF" font-family="Manrope, Arial, sans-serif" font-size="58" font-weight="600" letter-spacing="-3">01</text>
+  <text x="750" y="544" fill="#DCE8FF" fill-opacity=".5" text-anchor="end" font-family="Manrope, Arial, sans-serif" font-size="10" letter-spacing="2.6">ORBIT</text>
+  <rect width="800" height="600" filter="url(#grain)" opacity=".5" style="mix-blend-mode:overlay"/>
+</svg>
