@@ -29,8 +29,5 @@
     <ellipse cx="510" cy="285" rx="250" ry="112" transform="rotate(-18 510 285)"/>
     <ellipse cx="510" cy="285" rx="310" ry="140" transform="rotate(-18 510 285)" opacity=".55"/>
   </g>
-  <text x="48" y="64" fill="#DCE8FF" fill-opacity=".65" font-family="Manrope, Arial, sans-serif" font-size="11" letter-spacing="3.6">ENTRY / 01</text>
-  <text x="48" y="544" fill="#FFFFFF" font-family="Manrope, Arial, sans-serif" font-size="58" font-weight="600" letter-spacing="-3">01</text>
-  <text x="750" y="544" fill="#DCE8FF" fill-opacity=".5" text-anchor="end" font-family="Manrope, Arial, sans-serif" font-size="10" letter-spacing="2.6">ORBIT</text>
   <rect width="800" height="600" filter="url(#grain)" opacity=".5" style="mix-blend-mode:overlay"/>
 </svg>

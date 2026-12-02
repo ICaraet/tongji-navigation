@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">Blue concentric arc abstract cover</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#071B42"/>
+      <stop offset="55%" stop-color="#0B2C6E"/>
+      <stop offset="100%" stop-color="#06142F"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8FB2FF" stop-opacity=".7"/>
+      <stop offset="50%" stop-color="#2B63FF" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#2B63FF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".8"/>
+      <stop offset="45%" stop-color="#7FA6FF" stop-opacity=".2"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity=".05"/>
+    </linearGradient>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".84" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer><feFuncA type="table" tableValues="0 .08"/></feComponentTransfer>
+    </filter>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <g opacity=".14" stroke="#AFC8FF" stroke-width="1">
+    <path d="M0 120H800M0 240H800M0 360H800M0 480H800M160 0V600M320 0V600M480 0V600M640 0V600"/>
+  </g>
+  <circle cx="590" cy="390" r="290" fill="url(#glow)"/>
+  <g fill="none" stroke="url(#ring)" stroke-width="1.4">
+    <circle cx="590" cy="390" r="72"/>
+    <circle cx="590" cy="390" r="118" opacity=".8"/>
+    <circle cx="590" cy="390" r="168" opacity=".62"/>
+    <circle cx="590" cy="390" r="224" opacity=".44"/>
+    <circle cx="590" cy="390" r="286" opacity=".28"/>
+    <circle cx="590" cy="390" r="354" opacity=".16"/>
+  </g>
+  <path d="M-40 560C160 440 300 540 470 410S700 280 840 330" fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="1.2"/>
+  <circle cx="590" cy="390" r="5" fill="#FFFFFF"/>
+  <circle cx="228" cy="156" r="38" fill="#FFFFFF" fill-opacity=".06"/>
+  <circle cx="228" cy="156" r="38" fill="none" stroke="#FFFFFF" stroke-opacity=".22"/>
+  <rect width="800" height="600" filter="url(#grain)" opacity=".5" style="mix-blend-mode:overlay"/>
+</svg>

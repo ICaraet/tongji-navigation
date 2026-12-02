@@ -2,11 +2,16 @@
 
 一个只供本人使用的私人网站索引。原生 HTML + CSS + JavaScript，无框架、无构建步骤，可直接部署到任意静态托管平台。
 
+**线上地址：** https://icaraet.github.io/tongji-navigation/
+
 - 首次访问需要密码，提示词为 `KSKBL`
-- 蓝白编辑式视觉，适配桌面与手机
-- 首屏封面、文字、入口标题、说明、网址均可直接编辑
+- 蓝白编辑式视觉，桌面两列紧凑区域，移动端单列
+- 首屏大图与长文案已移除，进入后直接看到「私人入口」
+- 入口标题、说明、网址、图片均可直接编辑
 - 所有修改自动保存到当前浏览器
-- 支持完整 JSON 备份 / 恢复（含图片）
+- 侧边文件夹：新建、重命名、删除、按文件夹筛选
+- 多选区域加入文件夹 / 移出文件夹
+- 支持完整 JSON 备份 / 恢复（含图片与文件夹）
 - 入口图片点击跳转，右上角按钮更换图片
 - 每排最右侧删除，列表末尾「+」继续添加
 
@@ -39,7 +44,8 @@ tongji-navigation/
 ├── .nojekyll                  # GitHub Pages 原样发布
 └── assets/
     ├── css/
-    │   └── styles.css         # 全部样式
+    │   ├── styles.css         # 基础样式 / Gate / Header / 弹窗
+    │   └── v2.css             # 紧凑网格 / 文件夹 / 多选
     ├── js/
     │   └── app.js             # 全部逻辑
     ├── fonts/
@@ -47,14 +53,14 @@ tongji-navigation/
     │   └── OFL.txt
     └── images/
         ├── favicon.svg
-        ├── hero-default.svg
         ├── gate-art.svg
         ├── entry-01.svg
         ├── entry-02.svg
-        └── entry-03.svg
+        ├── entry-03.svg
+        └── entry-04.svg
 ```
 
-所有图片使用相对路径；字体本地加载；无外部 CDN 依赖。Manrope 字体以 SIL Open Font License 1.1 授权，许可全文见 `assets/fonts/OFL.txt`。
+所有静态图片使用相对路径；字体本地加载；无外部 CDN 依赖。Manrope 字体以 SIL Open Font License 1.1 授权，许可全文见 `assets/fonts/OFL.txt`。
 
 ---
 
@@ -68,16 +74,22 @@ tongji-navigation/
 
 | 区域 | 操作 |
 | --- | --- |
-| 首屏主标题 / 副标题 / 简介 | 直接点击文字编辑，失焦自动保存 |
-| 首屏封面 | 点击图片、点击「更换封面」或拖拽图片 |
-| 入口标题 / 说明 | 直接点击文字编辑 |
+| 入口标题 / 说明 | 直接点击文字编辑，失焦自动保存 |
 | 入口图片 | 点击图片打开网址；点击右上角图片按钮更换 |
 | 网址 | 在 URL 输入框修改，失焦自动补全 `https://` |
 | 新增 | 点击列表末尾「+ 添加新入口」 |
 | 删除 | 每排最右侧删除按钮，二次确认后删除 |
 | 备份 | 顶部「备份」或页脚「导出备份」 |
 
-图片会自动压缩为最长边 1600–1800px 的 WebP/JPEG，以降低本机存储占用。
+图片会自动压缩为最长边 1400px 的 WebP/JPEG，以降低本机存储占用。
+
+### 文件夹
+
+- **桌面**：页面左侧固定「文件夹」按钮；**手机/平板**：索引标题右侧文件夹图标 + 数量。
+- 点击打开左侧抽屉；`全部入口` / `未分类` / 自定义文件夹可筛选。
+- 新建、重命名、删除文件夹；删除文件夹不会删除入口，只会回到未分类。
+- 点击「选择」进入多选，勾选区域后「加入文件夹」或「移出」。
+- 一个区域同一时间只属于一个文件夹。
 
 ### 数据存储
 
@@ -103,7 +115,7 @@ tongji-navigation/
 ```bash
 git init
 git add .
-git commit -m "feat: add private navigation index"
+git commit -m "feat: compact index with folders"
 git branch -M main
 git remote add origin https://github.com/<用户名>/tongji-navigation.git
 git push -u origin main
@@ -150,7 +162,7 @@ git push -u origin main
 
 - 现代 Chrome / Edge / Safari / Firefox
 - 移动端 iOS Safari / Android Chrome
-- 使用 `dialog`、`inert`、CSS `clamp()`、`dvh` 等现代特性
+- 使用 `dialog`、`inert`、CSS `clamp()`、`dvh`、CSS Grid 等现代特性
 - 不支持 IE
 
 ---
@@ -158,12 +170,16 @@ git push -u origin main
 ## 8. 验收要点
 
 - [x] 首次访问密码验证，错误提示明确
-- [x] 首屏图片可上传，文字可编辑
-- [x] 入口成排展示：文字 + 图片 + 网址
+- [x] 首屏大图与长文案已移除
+- [x] 桌面两列紧凑区域，四个区域占据旧版一个区域空间
+- [x] 缩略图、标题、说明、网址可编辑
 - [x] 每排最右侧删除，二次确认
 - [x] 列表末尾 + 号持续添加
+- [x] 侧边文件夹按钮可收放
+- [x] 文件夹可新建、重命名、删除
+- [x] 多选加入 / 移出文件夹
+- [x] 按文件夹筛选
 - [x] 修改自动保存，刷新不丢失
-- [x] 点击图片 / 打开按钮跳转
-- [x] JSON 备份与恢复
-- [x] 蓝白视觉、移动端单列
-- [x] 无框架、图片相对路径
+- [x] JSON 备份与恢复包含文件夹
+- [x] 蓝白视觉、移动端单列、320px 无横向溢出
+- [x] 无框架、静态图片相对路径
